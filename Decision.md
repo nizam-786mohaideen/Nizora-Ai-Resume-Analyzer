@@ -290,3 +290,9 @@ Do not create a generic template. Give NIZORA its own unique brand identity.
 
 The final output should be a fully functional frontend project with clean HTML, CSS, and JavaScript code.My suggestion: First build this frontend completely. Later, connect your Node.js + Express.js + MongoDB backend and an AI API to make NIZORA a full-stack AI Resume Analyzer.
 dont want any backend animation small gold particles moving background in slow motion build my resume parser professsion and rich
+I want to convert this entire project into a react project
+
+I want you to move this react project into frontend folder and build a backend folder that contains the express server to handle the request, lets connect to mongoDB.
+
+The application should take resume PDF and a JD for comparison, you will addd the ai api for give the score in the resume unlimited time to upload resume to give score it give accurate score api information give me in the sepate file for understand
+
