@@ -44,6 +44,11 @@ function App() {
     setResume(file)
   }
 
+  const removeResume = () => {
+    setResume(null)
+    if (inputRef.current) inputRef.current.value = ''
+  }
+
   const handleDrop = (event) => {
     event.preventDefault()
     setDragging(false)
@@ -76,7 +81,11 @@ function App() {
       if (!response.ok) throw new Error(data.message || 'Analysis failed.')
       setAnalysis(data)
     } catch (requestError) {
-      setError(requestError.message || 'Unable to connect to the analysis server.')
+      setError(
+        requestError instanceof TypeError
+          ? 'Cannot reach the analysis server. Check the backend URL; on mobile, do not use localhost.'
+          : requestError.message || 'Unable to connect to the analysis server.',
+      )
     } finally {
       setLoading(false)
     }
@@ -199,27 +208,29 @@ function App() {
                 onDragOver={(event) => { event.preventDefault(); setDragging(true) }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={handleDrop}
-                onClick={() => inputRef.current?.click()}
               >
                 <input
                   ref={inputRef}
+                  id="resumeFile"
+                  className="upload-input"
                   type="file"
                   accept="application/pdf,.pdf"
-                  hidden
                   onChange={(event) => selectFile(event.target.files?.[0])}
                 />
                 {resume ? (
                   <div className="selected-file">
                     <span className="pdf-icon"><FiFileText /></span>
                     <div><strong>{resume.name}</strong><small>{formatSize(resume.size)}</small></div>
-                    <button type="button" onClick={(event) => { event.stopPropagation(); setResume(null) }} aria-label="Remove resume"><FiTrash2 /></button>
+                    <button type="button" onClick={removeResume} aria-label="Remove resume"><FiTrash2 /></button>
                   </div>
                 ) : (
                   <>
                     <span className="upload-icon"><FiUploadCloud /></span>
                     <strong>Drop your PDF resume here</strong>
                     <small>or browse from your device</small>
-                    <span className="browse-button">Browse Files <FiUploadCloud /></span>
+                    <label className="browse-button" htmlFor="resumeFile" onClick={() => { if (inputRef.current) inputRef.current.value = '' }}>
+                      Browse Files <FiUploadCloud />
+                    </label>
                     <em>PDF only · Maximum 10 MB</em>
                   </>
                 )}

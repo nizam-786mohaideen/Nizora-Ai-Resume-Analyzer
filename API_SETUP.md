@@ -60,3 +60,19 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+## Test on a phone over the same Wi-Fi
+
+1. Find the computer's local IPv4 address with `ipconfig`.
+2. Set `VITE_API_URL=http://<computer-ip>:5000` in `frontend/.env`.
+3. Set `FRONTEND_URL=http://localhost:5173,http://<computer-ip>:5173` in `backend/.env`.
+4. Start Vite so other devices can reach it:
+
+```powershell
+cd frontend
+npm run dev -- --host 0.0.0.0
+```
+
+5. On the phone, open `http://<computer-ip>:5173`.
+
+On Vercel, set `VITE_API_URL` to the deployed backend URL and `FRONTEND_URL` to the deployed frontend URL. Do not use `localhost` for a phone or deployed site; it refers to that device itself.
